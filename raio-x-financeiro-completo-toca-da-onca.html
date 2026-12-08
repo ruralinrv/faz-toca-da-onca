@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raio-X Financeiro — Fazenda Toca da Onça | 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--primary:#1a5c2a;--primary-light:#2d8a44;--primary-dark:#0f3d1a;--accent:#d4a017;--accent-light:#f0c950;
+--bg-dark:#0b1a0f;--bg-card:#12231a;--bg-card-alt:#162b1f;--text-primary:#e8f0eb;--text-secondary:#a3b8a9;--text-muted:#6b8570;
+--green:#22c55e;--red:#ef4444;--yellow:#eab308;--blue:#3b82f6;--purple:#a855f7;--cyan:#06b6d4;--border:#1e3a28;
+--gg:linear-gradient(135deg,#1a5c2a,#2d8a44);--gold:linear-gradient(135deg,#d4a017,#f0c950);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg-dark);color:var(--text-primary);line-height:1.6;}
+.container{max-width:1200px;margin:0 auto;padding:20px;}
+.header{background:linear-gradient(135deg,#0f3d1a 0%,#1a5c2a 55%,#2d8a44 100%);border-radius:16px;padding:40px;margin-bottom:22px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08);}
+.header::before{content:'';position:absolute;top:-40%;right:-15%;width:420px;height:420px;background:radial-gradient(circle,rgba(212,160,23,.16),transparent 70%);border-radius:50%;}
+.hc{position:relative;z-index:1;}
+.badge{display:inline-flex;gap:6px;background:rgba(234,179,8,.18);border:1px solid rgba(234,179,8,.45);color:#fde68a;padding:6px 16px;border-radius:20px;font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;}
+.header h1{font-size:2.1rem;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:4px;}
+.header h2{font-size:1.05rem;font-weight:400;color:rgba(255,255,255,.72);margin-bottom:20px;}
+.hinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;}
+.hinfo div{background:rgba(0,0,0,.2);border-radius:10px;padding:11px 15px;border:1px solid rgba(255,255,255,.06);}
+.hinfo .l{font-size:.68rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.45);}
+.hinfo .v{font-size:.92rem;font-weight:600;color:#fff;}
+.sec{display:flex;align-items:center;gap:12px;margin:30px 0 16px;}
+.sec .ic{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:var(--gg);flex-shrink:0;}
+.sec .ic.gold{background:var(--gold);}.sec .ic.red{background:linear-gradient(135deg,#b91c1c,#ef4444);}.sec .ic.pur{background:linear-gradient(135deg,#7c3aed,#a855f7);}
+.sec h3{font-size:1.25rem;font-weight:700;}.sec h3 span{display:block;font-weight:400;color:var(--text-secondary);font-size:.86rem;}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:18px;}
+.insight{border-radius:14px;padding:20px 24px;margin-bottom:18px;border-left:4px solid;}
+.insight.red{background:linear-gradient(135deg,rgba(239,68,68,.12),rgba(239,68,68,.04));border-color:var(--red);}
+.insight.gold{background:linear-gradient(135deg,rgba(212,160,23,.1),rgba(212,160,23,.03));border-color:var(--accent);}
+.insight.green{background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(34,197,94,.03));border-color:var(--green);}
+.insight.blue{background:linear-gradient(135deg,rgba(59,130,246,.1),rgba(59,130,246,.03));border-color:var(--blue);}
+.insight h4{font-size:1.02rem;font-weight:700;margin-bottom:7px;}
+.insight.red h4{color:#fca5a5;}.insight.gold h4{color:var(--accent-light);}.insight.green h4{color:#86efac;}.insight.blue h4{color:#93c5fd;}
+.insight p{font-size:.9rem;color:var(--text-secondary);line-height:1.7;}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:13px;margin-bottom:16px;}
+.kpi{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:17px 19px;position:relative;overflow:hidden;}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--text-muted);}
+.kpi.green::before{background:var(--green);}.kpi.red::before{background:var(--red);}.kpi.yellow::before{background:var(--yellow);}.kpi.gold::before{background:var(--gold);}.kpi.blue::before{background:var(--blue);}.kpi.pur::before{background:var(--purple);}
+.kpi .kl{font-size:.7rem;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-muted);margin-bottom:5px;}
+.kpi .kv{font-size:1.45rem;font-weight:800;letter-spacing:-.5px;}
+.kpi.green .kv{color:var(--green);}.kpi.red .kv{color:var(--red);}.kpi.yellow .kv{color:var(--yellow);}.kpi.gold .kv{color:var(--accent);}.kpi.blue .kv{color:#60a5fa;}.kpi.pur .kv{color:#c084fc;}
+.kpi .ks{font-size:.74rem;color:var(--text-muted);margin-top:3px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.cc{position:relative;width:100%;}
+.cc.xl{height:420px;}.cc.lg{height:360px;}.cc.md{height:310px;}.cc.sm{height:270px;}
+.ct{font-size:.95rem;font-weight:700;margin-bottom:4px;}.cs{font-size:.78rem;color:var(--text-muted);margin-bottom:14px;}
+.tw{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:.86rem;}
+th{background:var(--bg-card-alt);padding:10px 13px;text-align:left;font-weight:600;color:var(--text-secondary);font-size:.72rem;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid var(--border);}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;}
+td{padding:9px 13px;border-bottom:1px solid rgba(30,58,40,.5);}
+tr:last-child td{border-bottom:none;}tr:hover{background:rgba(45,138,68,.06);}
+td.neg{color:var(--red);}tr.tt td{font-weight:700;background:rgba(45,138,68,.08);}
+.note{font-size:.76rem;color:var(--text-muted);margin-top:10px;line-height:1.6;}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--accent),var(--border),transparent);margin:30px 0;}
+.foot{margin-top:26px;padding:26px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;}
+.fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;}
+.ft{font-size:.82rem;color:var(--green);font-weight:600;margin-bottom:4px;}.fs{font-size:.79rem;color:var(--text-muted);font-style:italic;max-width:640px;line-height:1.6;}
+.brand{font-size:1.5rem;font-weight:800;color:var(--primary-light);}.brand span{color:var(--accent);}.tag{font-size:.68rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;}
+.disc{margin-top:16px;padding-top:13px;border-top:1px solid var(--border);font-size:.71rem;color:var(--text-muted);line-height:1.6;}
+.bullets{list-style:none;}.bullets li{padding:9px 0 9px 28px;position:relative;font-size:.9rem;color:var(--text-secondary);border-bottom:1px solid rgba(30,58,40,.4);line-height:1.6;}
+.bullets li:last-child{border:none;}.bullets li::before{content:'▸';position:absolute;left:6px;color:var(--accent);font-weight:700;}
+.bullets li b{color:var(--text-primary);}
+@keyframes f{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}.an{animation:f .5s ease-out forwards;}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr;}.kpis{grid-template-columns:repeat(2,1fr);}}
+</style></head><body><div class="container"><style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(11,26,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);margin:0 -20px 0;padding:11px 20px;display:flex;gap:7px;flex-wrap:wrap;}
+.nav a{font-size:.74rem;color:var(--text-secondary);text-decoration:none;padding:4px 11px;border-radius:20px;border:1px solid var(--border);white-space:nowrap;transition:.2s;}
+.nav a:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.anchor{scroll-margin-top:60px;}
+</style>
+<div class="header an"><div class="hc">
+ <div class="badge">Relatório analítico consolidado · ciência de dados</div>
+ <h1>Fazenda Toca da Onça</h1>
+ <h2>Raio-X Financeiro completo — exercício 2026, posição em 08/12 · painel executivo + análise profunda</h2>
+ <div class="hinfo">
+  <div><div class="l">Receita contábil</div><div class="v">R$ 57.240.829</div></div>
+  <div><div class="l">Receita operacional real</div><div class="v">R$ 37.774.094</div></div>
+  <div><div class="l">Resultado líquido</div><div class="v">−R$ 729.013,29</div></div>
+  <div><div class="l">Aporte de sócios</div><div class="v">R$ 13.365.517</div></div>
+  <div><div class="l">Fonte</div><div class="v">RuralIn · 9 relatórios</div></div>
+ </div>
+</div></div>
+<div class="nav an">
+<a href="#sumario">Sumário</a><a href="#receita">Receita real</a><a href="#caixa">Caixa na corda bamba</a>
+<a href="#circuitos">3 circuitos</a><a href="#pareto">Pareto & centros</a><a href="#forn">Fornecedores & vencimentos</a>
+<a href="#estrutura">CAPEX & sazonalidade</a><a href="#balanco">Sinais do balanço</a><a href="#dre">DRE</a><a href="#sintese">Síntese</a></div>
+
+<div id="sumario" class="anchor"></div>
+<div class="insight red an">
+ <h4>⚠ A principal descoberta: a fazenda rodou 2026 sustentada por aporte dos sócios, não por lucro</h4>
+ <p>Dos <b>R$ 57.240.829</b> que entraram no caixa, <b>R$ 13.365.517 (24,6%) foram empréstimos de sócios e terceiros</b> — dinheiro injetado, não receita.
+ A receita que de fato vem da atividade (venda de gado) foi de <b>R$ 37.033.569</b>. Sem os aportes, o caixa teria fechado dezembro em <b>−R$ 13.088.665</b> em vez de −R$ 640 mil.
+ O resultado contábil de −R$ 729 mil é só a ponta: por baixo há uma operação que <b>consome mais caixa do que gera</b>, equilibrada no fio, mês a mês, com injeção de capital dos donos.</p>
+</div>
+<div class="kpis an">
+ <div class="kpi red"><div class="kl">Resultado líquido</div><div class="kv">−R$ 729 mil</div><div class="ks">margem −1,3%</div></div>
+ <div class="kpi red"><div class="kl">EBITDA operacional</div><div class="kv">−R$ 3,55 mi</div><div class="ks">margem op. −6,5%</div></div>
+ <div class="kpi red"><div class="kl">Caixa sem aporte</div><div class="kv">−R$ 13,1 mi</div><div class="ks">contrafactual dez/26</div></div>
+ <div class="kpi yellow"><div class="kl">Aporte de sócios</div><div class="kv">R$ 13,4 mi</div><div class="ks">24,6% das entradas</div></div>
+ <div class="kpi red"><div class="kl">Liquidez corrente</div><div class="kv">0,40</div><div class="ks">ideal ≥ 1,0</div></div>
+ <div class="kpi red"><div class="kl">Fôlego de caixa</div><div class="kv">&lt; 2 dias</div><div class="ks">quase o ano todo</div></div>
+ <div class="kpi yellow"><div class="kl">Capital de giro</div><div class="kv">−R$ 457 mil</div><div class="ks">necessidade estrutural</div></div>
+ <div class="kpi blue"><div class="kl">Break-even operac.</div><div class="kv">+10%</div><div class="ks">venda de gado p/ zerar EBITDA</div></div>
+</div>
+
+<div id="receita" class="anchor"></div>
+<div class="sec an"><div class="ic gold">🔍</div><h3>A receita que não é receita<span>composição real das entradas de caixa</span></h3></div>
+<div class="grid2">
+ <div class="card an"><div class="ct">De onde veio cada real que entrou</div><div class="cs">R$ 54,4 mi de recebimentos, por natureza</div><div class="cc md"><canvas id="recChart"></canvas></div></div>
+ <div class="card an"><div class="ct">A diferença entre faturar e financiar</div>
+  <ul class="bullets" style="margin-top:4px">
+   <li><b>Venda de gado — R$ 37,0 mi (68%).</b> A receita verdadeira: o boi que saiu para o abate.</li>
+   <li><b>Empréstimo de sócios/terceiros — R$ 13,4 mi (25%).</b> Entra no caixa mas é dívida. A contabilidade de fallback classificou como receita, inflando o faturamento.</li>
+   <li><b>Financeiro e outros — R$ 4,0 mi (7%).</b> Resgates de RDC, ganho de capital, diárias.</li>
+   <li>Lendo só "receita de R$ 57 mi", vê-se uma fazenda que fatura alto. Lendo a <b>composição</b>, vê-se uma que depende de injeção de capital para girar.</li>
+  </ul></div>
+</div>
+
+<div id="caixa" class="anchor"></div>
+<div class="sec an"><div class="ic red">🫀</div><h3>O caixa na corda bamba<span>o gráfico que revela a dependência de capital externo</span></h3></div>
+<div class="card an"><div class="ct">Onde o caixa esteve — e onde estaria sem o dinheiro dos sócios</div>
+ <div class="cs">saldo real (reportado) × saldo reconstruído removendo o aporte líquido dos sócios</div>
+ <div class="cc lg"><canvas id="contraChart"></canvas></div>
+ <div class="note">A linha dourada é o saldo real; a vermelha é onde o caixa estaria sem os R$ 12,4 mi líquidos aportados pelos sócios — um buraco que cresce até <b>−R$ 13,1 mi</b>. A distância entre elas é a medida exata da dependência de capital externo.</div></div>
+<div class="grid2">
+ <div class="card an"><div class="ct">Fôlego de caixa (dias de cobertura)</div><div class="cs">saldo de fim de mês ÷ gasto diário médio (R$ 170 mil/dia)</div><div class="cc md"><canvas id="runwayChart"></canvas></div>
+  <div class="note">Menos de <b>2 dias</b> de cobertura em quase todos os meses. Em março fechou com R$ 1.549 — <b>14 minutos</b> de gasto médio.</div></div>
+ <div class="card an"><div class="ct">Aporte acumulado dos sócios</div><div class="cs">empréstimos de terceiros, líquidos de amortização</div><div class="cc md"><canvas id="aporteChart"></canvas></div>
+  <div class="note">Renato Martins, Pedro Henrique, Boiporé e outros injetaram de forma crescente, com salto em setembro.</div></div>
+</div>
+
+<div id="circuitos" class="anchor"></div>
+<div class="sec an"><div class="ic">🔀</div><h3>Para onde foi o dinheiro: três circuitos<span>R$ 57,97 mi de saídas por função econômica</span></h3></div>
+<div class="grid2">
+ <div class="card an"><div class="ct">Custeio, negociação de gado e financeiro</div><div class="cs">as saídas não são só "despesa" — há trading e tesouraria</div><div class="cc md"><canvas id="circChart"></canvas></div></div>
+ <div class="card an"><div class="ct">O que cada circuito significa</div>
+  <ul class="bullets" style="margin-top:4px">
+   <li><b>Custeio operacional — R$ 28,5 mi.</b> Reposição (gado magro R$ 10,9 mi), nutrição R$ 6,7 mi, folha, máquinas, arrendamento.</li>
+   <li><b>Compra de gado / negociação — R$ 25,1 mi.</b> Giro de gado além da reposição — compra e revenda, margem fina.</li>
+   <li><b>Financeiro — R$ 4,0 mi.</b> RDC (R$ 3,0 mi) e amortização (R$ 0,9 mi).</li>
+   <li>Quase <b>metade das "saídas" não é custo de produção</b>. Misturar tudo numa linha esconde a eficiência real da engorda.</li>
+  </ul></div>
+</div>
+
+<div id="pareto" class="anchor"></div>
+<div class="sec an"><div class="ic gold">📊</div><h3>Concentração do gasto<span>Pareto e estrutura por centro de custo</span></h3></div>
+<div class="card an"><div class="ct">Curva de Pareto — despesas pagas (R$ 28,5 mi)</div><div class="cs">barras = valor por conta · linha = % acumulado</div>
+ <div class="cc lg"><canvas id="paretoChart"></canvas></div>
+ <div class="note"><b>3 contas</b> (gado magro, imóveis, milho) concentram <b>65%</b> do desembolso. Gerir essas três move mais o resultado que cortar as 50 menores somadas.</div></div>
+<div class="grid2">
+ <div class="card an"><div class="cc lg"><canvas id="ccBar"></canvas></div></div>
+ <div class="card an"><div class="cc lg"><canvas id="ccPie"></canvas></div></div>
+</div>
+<div class="card an"><div class="tw"><table><thead><tr><th>Centro de custo</th><th class="num">Valor pago</th><th class="num">%</th></tr></thead><tbody><tr><td>Reposição (Gado Magro)</td><td class="num">R$ 10.947.800,51</td><td class="num">38.4%</td></tr><tr><td>Nutrição / Confinamento</td><td class="num">R$ 6.678.196,09</td><td class="num">23.4%</td></tr><tr><td>Investimento / Imobilizado</td><td class="num">R$ 5.909.978,49</td><td class="num">20.7%</td></tr><tr><td>Máquinas, Veículos e Combustível</td><td class="num">R$ 1.418.749,90</td><td class="num">5.0%</td></tr><tr><td>Mão de Obra / RH</td><td class="num">R$ 1.101.781,81</td><td class="num">3.9%</td></tr><tr><td>Construção / Benfeitorias</td><td class="num">R$ 671.029,56</td><td class="num">2.4%</td></tr><tr><td>Administrativo / Financeiro</td><td class="num">R$ 657.243,79</td><td class="num">2.3%</td></tr><tr><td>Arrendamento</td><td class="num">R$ 376.825,00</td><td class="num">1.3%</td></tr><tr><td>Fretes</td><td class="num">R$ 287.933,60</td><td class="num">1.0%</td></tr><tr><td>Lavoura (Sementes/Fertilizantes)</td><td class="num">R$ 170.129,88</td><td class="num">0.6%</td></tr><tr><td>Sanidade Animal</td><td class="num">R$ 146.318,63</td><td class="num">0.5%</td></tr><tr><td>Impostos e Taxas</td><td class="num">R$ 102.427,13</td><td class="num">0.4%</td></tr><tr><td>Energia Elétrica</td><td class="num">R$ 69.287,52</td><td class="num">0.2%</td></tr><tr class="tt"><td>Total pago</td><td class="num">R$ 28.537.701,91</td><td class="num">100,0%</td></tr></tbody></table></div></div>
+
+<div id="forn" class="anchor"></div>
+<div class="sec an"><div class="ic pur">🤝</div><h3>Fornecedores e vencimentos<span>concentração de contrapartes e a escada do que vence</span></h3></div>
+<div class="grid2">
+ <div class="card an"><div class="ct">Concentração de fornecedores</div><div class="cs">títulos em aberto (R$ 755 mil), por credor</div><div class="cc md"><canvas id="fornChart"></canvas></div>
+  <div class="note"><b>Roberto José Fae (35%)</b> e os três grandes da nutrição — <b>São Martinho, Cargill e Louis Dreyfus (28% juntos)</b> — concentram o passivo. Poucos credores = poder de negociação de prazo concentrado em poucas mesas.</div></div>
+ <div class="card an"><div class="ct">Escada de vencimentos</div><div class="cs">quando vence o que se deve (R$/mês) · nada em atraso</div><div class="cc md"><canvas id="vencChart"></canvas></div>
+  <div class="note"><b>R$ 721 mil concentram-se em dezembro</b>; o resto pulveriza em 2027. Ponto positivo de governança: <b>zero títulos vencidos</b> — a fazenda não está inadimplente, está apertada de caixa, que é diferente.</div></div>
+</div>
+<div class="insight blue an"><h4>🧾 Governança fiscal — um sinal a validar</h4>
+ <p>O relatório de despesas fiscais/não-fiscais aponta <b>R$ 2,84 mi com nota fiscal</b> contra <b>R$ 4,32 mi sem</b> (numa base específica do relatório, menor que o total de despesas). Se confirmado o escopo, indica que <b>boa parte do gasto corre sem documento fiscal</b> — comum no agro, mas é exatamente o que <b>limita acesso a crédito bancário mais barato</b> e aumenta risco tributário. Vale parametrizar o relatório para medir a informalidade real e, se alta, formalizar — é alavanca direta para trocar empréstimo de sócio por custeio bancário.</p></div>
+
+<div id="estrutura" class="anchor"></div>
+<div class="sec an"><div class="ic">🧭</div><h3>Estrutura e sazonalidade<span>investir vs custear, e o descasamento do caixa</span></h3></div>
+<div class="grid2">
+ <div class="card an"><div class="ct">Investir ou custear? CAPEX × OPEX</div><div class="cs">dentro dos R$ 28,5 mi pagos</div><div class="cc sm"><canvas id="capexChart"></canvas></div>
+  <div class="note"><b>R$ 5,91 mi (21%)</b> foram investimento — sobretudo <b>R$ 5,75 mi em imóveis</b>. Imobilizar quase R$ 6 mi num ano de arroba cara e caixa curto pressionou o giro no pior momento.</div></div>
+ <div class="card an"><div class="ct">Sazonalidade: venda de gado × custeio</div><div class="cs">descasamento entre entrada e saída (R$/mês)</div><div class="cc sm"><canvas id="sazChart"></canvas></div>
+  <div class="note">Julho sem venda (escala vazia) mas custeio seguindo; setembro vendeu e gastou mais. O <b>descasamento safra × caixa</b> é a raiz do aperto — clássico de confinamento.</div></div>
+</div>
+
+<div id="balanco" class="anchor"></div>
+<div class="sec an"><div class="ic red">⚖️</div><h3>Os sinais do balanço<span>indicadores que um leigo não lê — e o que realmente dizem</span></h3></div>
+<div class="kpis an">
+ <div class="kpi red"><div class="kl">Endividamento geral</div><div class="kv">252,8%</div><div class="ks">passivo &gt; ativo contábil</div></div>
+ <div class="kpi red"><div class="kl">Patrimônio líquido</div><div class="kv">−R$ 457 mil</div><div class="ks">passivo a descoberto</div></div>
+ <div class="kpi pur"><div class="kl">Giro do ativo</div><div class="kv">182×</div><div class="ks">receita ÷ ativo registrado</div></div>
+ <div class="kpi red"><div class="kl">ROA</div><div class="kv">−244%</div><div class="ks">distorcido por ativo pequeno</div></div>
+ <div class="kpi blue"><div class="kl">Estoque (rebanho)</div><div class="kv">R$ 935 mil</div><div class="ks">fora do ativo circulante</div></div>
+ <div class="kpi muted"><div class="kl">Contas a receber</div><div class="kv">R$ 0</div><div class="ks">venda à vista · sem prazo</div></div>
+</div>
+<div class="insight blue an"><h4>🧠 O que o balanço esconde — e por que os índices parecem piores que a realidade</h4>
+ <p>O <b>giro do ativo de 182×</b> é o sinal revelador: a fazenda movimenta R$ 182 de receita para cada R$ 1 de ativo registrado. Não é eficiência mágica — é um <b>balanço incompleto</b>. A terra, o rebanho em pé e as benfeitorias <b>não estão no ativo contábil</b> (R$ 299 mil, só caixa). Por isso ROA, endividamento e PL saem distorcidos. A leitura correta não é "a fazenda está falida" — é que <b>a contabilidade registra o fluxo mas não o patrimônio</b>. O risco real está no <b>caixa e na liquidez</b>, não no patrimônio.</p></div>
+
+<div id="dre" class="anchor"></div>
+<div class="sec an"><div class="ic">📋</div><h3>Demonstração de Resultado<span>cascata operacional · 01/01 — 08/12/2026</span></h3></div>
+<div class="card an"><div class="tw"><table><thead><tr><th>Descrição</th><th class="num">Valor (R$)</th><th class="num">% s/ receita</th></tr></thead><tbody><tr class="pos"><td>Receita operacional bruta (inclui aportes)</td><td class="num">R$ 54.314.335,06</td><td class="num">100,0%</td></tr><tr class="neg"><td>( − ) Custos operacionais</td><td class="num">−R$ 115.444,04</td><td class="num">−0,2%</td></tr><tr class="tt"><td>( = ) Lucro bruto</td><td class="num">R$ 54.198.891,02</td><td class="num">99,8%</td></tr><tr class="neg"><td>( − ) Despesas operacionais</td><td class="num">−R$ 57.745.979,43</td><td class="num">−106,3%</td></tr><tr class="ttneg"><td>( = ) Resultado operacional (EBITDA)</td><td class="num">−R$ 3.547.088,41</td><td class="num">−6,5%</td></tr><tr class="pos"><td>( + ) Receitas/despesas não operacionais</td><td class="num">R$ 2.818.075,12</td><td class="num">5,2%</td></tr><tr class="ttneg"><td>( = ) Resultado líquido do exercício</td><td class="num">−R$ 729.013,29</td><td class="num">−1,3%</td></tr></tbody></table></div>
+ <div class="note"><b>Análise vertical:</b> cada linha como % da receita operacional (R$ 54,31 mi = 100%). Margem bruta de <b>99,8%</b> (custo direto quase nulo no recorte), mas as <b>despesas operacionais consomem 106,3% da receita</b> — é aí que o resultado vira negativo. A "receita operacional bruta" do sistema inclui os aportes de sócios (fallback); economicamente, a receita da atividade é R$ 37,8 mi, o que tornaria a margem bruta real bem menor.</div></div>
+
+<div id="sintese" class="anchor"></div>
+<div class="div"></div>
+<div class="sec an"><div class="ic gold">🎓</div><h3>Síntese do cientista de dados<span>seis leituras que não aparecem num relatório comum</span></h3></div>
+<div class="card an"><ul class="bullets">
+ <li><b>1. A receita está inflada em ~25%.</b> R$ 13,4 mi dos R$ 54,4 mi recebidos são aporte de sócios. A receita operacional real é <b>R$ 37,8 mi</b> — todo índice sobre a "receita cheia" está otimista.</li>
+ <li><b>2. A operação é deficitária em caixa, não só no papel.</b> Sem os R$ 12,4 mi dos sócios, o caixa fecharia em <b>−R$ 13,1 mi</b>. O buraco operacional é de <b>−R$ 3,55 mi de EBITDA</b>.</li>
+ <li><b>3. Liquidez no limite o ano inteiro.</b> Fôlego &lt; 2 dias em 9 dos 11 meses. Modelo que funciona até o dia em que o sócio não aporta.</li>
+ <li><b>4. Gasto concentrado e previsível.</b> 3 contas = 65% do desembolso; gado + nutrição = 62% dos centros. A alavanca está em poucas decisões (preço de reposição, dieta, timing), não em miudezas.</li>
+ <li><b>5. Investimento mal-temporizado.</b> R$ 5,75 mi em imóveis num ano de arroba recorde e caixa curto — ajudou a empurrar novembro para o vermelho.</li>
+ <li><b>6. Passivo concentrado, mas sem inadimplência.</b> 4 credores = 62% do que se deve, nada vencido. Risco é de <b>liquidez</b> (quando pagar), não de <b>solvência imediata</b> (não pagar).</li>
+</ul></div>
+<div class="insight gold an"><h4>➜ A ponte com o hedge: a boa notícia que equilibra o diagnóstico</h4>
+ <p>O problema da Toca da Onça é <b>estrutura de caixa e timing</b>, não preço de mercado. A arroba está em patamar recorde (curva B3 perto de R$ 390) e o hedge travou margem sobre um custo de R$ 306/@.
+ Com a liquidação do boi travado entrando e as obrigações de nutrição casadas no mesmo período, o 1º trimestre de 2027 é a janela para <b>trocar aporte de sócio por geração própria</b>: recompor giro com a receita da venda, formalizar gasto para destravar custeio bancário mais barato que o empréstimo entre partes, e reduzir a dependência de injeção.</p></div>
+
+<div class="foot an"><div class="fg"><div><div class="ft">Raio-X Financeiro consolidado · Fazenda Toca da Onça</div>
+  <div class="fs">Documento único: painel executivo + análise de dados sobre 9 relatórios RuralIn. Composição de receita, saídas, fornecedores e vencimentos reconstruída transação a transação; KPIs transcritos do sistema.</div></div>
+  <div style="text-align:right"><div class="brand">RURAL<span>IN</span></div><div class="tag">Gestão Inteligente no Agro</div></div></div>
+ <div class="disc">Documento analítico de apoio à gestão, não é demonstração contábil auditada. Separação receita × financiamento e circuitos derivados da classificação de origem das transações (parcelas não classificadas &lt; 6% em "outros"). Indicador fiscal/não-fiscal a validar quanto a escopo. Patrimônio e estoque sujeitos a validação do cadastro (60 contas sem grupo DRE; ativo contábil não capta terra/rebanho).</div></div>
+</div>
+<script>
+const GRID='rgba(30,58,40,.35)',TXT='#6b8570';
+const cp=v=>{const n=Math.abs(v);return (v<0?'−':'')+'R$ '+(n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mi':n>=1e3?(n/1e3).toFixed(0)+' mil':n.toFixed(0))};
+const M=["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];Chart.defaults.color=TXT;Chart.defaults.font.size=11;
+new Chart(contraChart,{type:'line',data:{labels:M,datasets:[
+ {label:'Saldo real de caixa',data:[274244.59, 296222.74, 1549.57, 19313.04, 39291.84, 145561.84, 142511.37, 148909.41, 143817.73, 89659.66, -534918.31, -640386.75],borderColor:'#d4a017',borderWidth:3,tension:.3,pointRadius:3,pointBackgroundColor:'#d4a017',backgroundColor:c=>{const g=c.chart.ctx.createLinearGradient(0,0,0,340);g.addColorStop(0,'rgba(212,160,23,.18)');g.addColorStop(1,'rgba(212,160,23,0)');return g},fill:true},
+ {label:'Saldo sem aporte dos sócios',data:[-1418550.9, -2307576.78, -3227249.95, -4707486.48, -5382507.68, -6579254.39, -6582304.86, -6957906.82, -10685585.33, -11150318.4, -12983196.37, -13088664.81],borderColor:'#ef4444',borderWidth:2.5,borderDash:[6,4],tension:.3,pointRadius:3,pointBackgroundColor:'#ef4444',fill:false}]},
+ options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{usePointStyle:true,padding:14,color:'#a3b8a9'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+cp(c.raw)}}},scales:{x:{grid:{display:false}},y:{grid:{color:GRID},ticks:{callback:cp}}}}});
+const rw=[1.6, 1.7, 0.0, 0.1, 0.2, 0.9, 0.8, 0.9, 0.8, 0.5, -3.2, -3.8];
+new Chart(runwayChart,{type:'bar',data:{labels:M,datasets:[{data:rw,backgroundColor:rw.map(v=>v<0?'#ef4444':v<2?'#eab308':'#22c55e'),borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' dias de caixa'}}},scales:{x:{grid:{display:false}},y:{grid:{color:GRID},ticks:{callback:v=>v+'d'}}}}});
+new Chart(aporteChart,{type:'line',data:{labels:M,datasets:[{data:[1692795.49, 2603799.52, 3228799.52, 4726799.52, 5421799.52, 6724816.23, 6724816.23, 7106816.23, 10829403.06, 11239978.06, 12448278.06, 12448278.06],borderColor:'#eab308',borderWidth:3,tension:.3,pointRadius:3,backgroundColor:c=>{const g=c.chart.ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(234,179,8,.25)');g.addColorStop(1,'rgba(234,179,8,0)');return g},fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Acum: '+cp(c.raw)}}},scales:{x:{grid:{display:false}},y:{grid:{color:GRID},ticks:{callback:cp}}}}});
+new Chart(recChart,{type:'doughnut',data:{labels:['Venda de gado','Empréstimo de sócios/terc.','Financeiro e outros'],datasets:[{data:[37033568.80,13365516.85,54405053.42-37033568.80-13365516.85],backgroundColor:['#22c55e','#ef4444','#3b82f6'],borderColor:'#0b1a0f',borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom',labels:{color:'#a3b8a9',padding:10,usePointStyle:true,boxWidth:9}},tooltip:{callbacks:{label:c=>c.label+': '+cp(c.raw)+' ('+(100*c.raw/54405053.42).toFixed(0)+'%)'}}}}});
+new Chart(circChart,{type:'doughnut',data:{labels:['Custeio operacional','Compra de gado / negociação','Financeiro (RDC + amortização)'],datasets:[{data:[28851340.29,25115209.84,3941997.33],backgroundColor:['#2d8a44','#a855f7','#06b6d4'],borderColor:'#0b1a0f',borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom',labels:{color:'#a3b8a9',padding:10,usePointStyle:true,boxWidth:9}},tooltip:{callbacks:{label:c=>c.label+': '+cp(c.raw)}}}}});
+new Chart(paretoChart,{data:{labels:["Gado Magro", "Aquisição De Imóveis", "Compra Milho", "Compra De Ddg", "Casca De Soja", "Núcleos", "Combustível E Lubrificantes", "Compra De Torta De Algodão", "Folha De Pgto - Salário", "Cartão Credito", "Materiais De Const/Reforma", "Peças De Maq/Equip/Veic", "Arrendamento", "Serviços Em Maq/Equip/Veic.", "Fretes"],datasets:[{type:'bar',data:[10947800.51, 5748388.27, 2000167.3, 1579834.01, 1422356.74, 1005637.27, 675854.73, 624496.07, 516868.0, 421772.08, 414634.21, 388302.22, 376825.0, 304318.93, 287933.6],backgroundColor:'#d4a017',borderRadius:3,yAxisID:'y',order:2},{type:'line',data:[38.4, 58.5, 65.5, 71.1, 76.0, 79.6, 81.9, 84.1, 85.9, 87.4, 88.9, 90.2, 91.5, 92.6, 93.6],borderColor:'#22c55e',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#22c55e',yAxisID:'y1',order:1,tension:.2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.datasetIndex===1?('acum '+c.raw+'%'):cp(c.raw)}}},scales:{x:{grid:{display:false},ticks:{maxRotation:40,minRotation:40,font:{size:9}}},y:{grid:{color:GRID},ticks:{callback:cp}},y1:{position:'right',min:0,max:100,grid:{display:false},ticks:{callback:v=>v+'%'}}}}});
+const ccL=["Reposição (Gado Magro)", "Nutrição / Confinamento", "Investimento / Imobilizado", "Máquinas, Veículos e Combustível", "Mão de Obra / RH", "Construção / Benfeitorias", "Administrativo / Financeiro", "Arrendamento", "Fretes", "Lavoura (Sementes/Fertilizantes)", "Sanidade Animal", "Impostos e Taxas", "Energia Elétrica"],ccV=[10947800.51, 6678196.09, 5909978.49, 1418749.9, 1101781.81, 671029.56, 657243.79, 376825.0, 287933.6, 170129.88, 146318.63, 102427.13, 69287.52],ccC=['#ef4444','#d4a017','#eab308','#2d8a44','#3b82f6','#a855f7','#06b6d4','#f59e0b','#84cc16','#ec4899','#22c55e','#64748b','#f0c950'];
+new Chart(ccBar,{type:'bar',data:{labels:ccL,datasets:[{data:ccV,backgroundColor:ccC,borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>cp(c.raw)+' ('+(100*c.raw/28537701.91).toFixed(1)+'%)'}}},scales:{x:{grid:{color:GRID},ticks:{callback:cp}},y:{grid:{display:false},ticks:{color:'#a3b8a9',font:{size:10}}}}}});
+new Chart(ccPie,{type:'doughnut',data:{labels:ccL,datasets:[{data:ccV,backgroundColor:ccC,borderColor:'#0b1a0f',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'56%',plugins:{legend:{position:'right',labels:{color:'#a3b8a9',font:{size:9.5},padding:6,usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>c.label+': '+(100*c.raw/28537701.91).toFixed(1)+'%'}}}}});
+new Chart(fornChart,{type:'bar',data:{labels:["Roberto Jose Fae", "Sao Martinho Sa", "Cargill Alimentos Ltda", "Aline Altomari Da Silva", "Sementes Santa Fe Ltda", "Louis Dreyfus Company Bras", "Auto Posto Apore Ltda", "Sidonio", "Outros"],datasets:[{data:[262500.0, 105060.0, 73096.85, 40525.0, 32300.0, 31755.0, 28210.87, 20000.0, 155616.72],backgroundColor:['#a855f7','#2d8a44','#d4a017','#ef4444','#3b82f6','#06b6d4','#eab308','#84cc16','#64748b'],borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>cp(c.raw)+' ('+(100*c.raw/755375.86).toFixed(1)+'%)'}}},scales:{x:{grid:{color:GRID},ticks:{callback:cp}},y:{grid:{display:false},ticks:{color:'#a3b8a9',font:{size:10}}}}}});
+new Chart(vencChart,{type:'bar',data:{labels:["11/26", "12/26", "01/27", "02/27", "03/27", "04/27", "05/27", "06/27"],datasets:[{data:[8629.51, 720708.09, 16839.71, 1839.71, 1839.71, 1839.71, 1839.71, 1839.71],backgroundColor:[8629.51, 720708.09, 16839.71, 1839.71, 1839.71, 1839.71, 1839.71, 1839.71].map(v=>v>100000?'#ef4444':'#2d8a44'),borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>cp(c.raw)}}},scales:{x:{grid:{display:false}},y:{grid:{color:GRID},ticks:{callback:cp}}}}});
+new Chart(capexChart,{type:'doughnut',data:{labels:['OPEX — custeio','CAPEX — investimento'],datasets:[{data:[22627723.42,5909978.49],backgroundColor:['#2d8a44','#d4a017'],borderColor:'#0b1a0f',borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{color:'#a3b8a9',padding:10,usePointStyle:true,boxWidth:9}},tooltip:{callbacks:{label:c=>c.label+': '+cp(c.raw)}}}}});
+new Chart(sazChart,{type:'line',data:{labels:M,datasets:[{label:'Venda de gado',data:[5039462.63, 2589320.27, 5803912.82, 4393314.98, 2314308.99, 3858886.32, 0, 713532.52, 3142970.29, 4941698.25, 4236161.73, 0],borderColor:'#22c55e',borderWidth:2.5,tension:.3,pointRadius:2,fill:false},{label:'Custeio',data:[2530866.01, 2250294.72, 4529648.79, 3666498.49, 2737190.09, 2526234.32, 3050.47, 1377165.0, 4604795.84, 2490812.14, 2029315.98, 105468.44],borderColor:'#ef4444',borderWidth:2.5,tension:.3,pointRadius:2,borderDash:[5,4],fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{usePointStyle:true,padding:12,color:'#a3b8a9'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+cp(c.raw)}}},scales:{x:{grid:{display:false}},y:{grid:{color:GRID},ticks:{callback:cp}}}}});
+</script></body></html>
